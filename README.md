@@ -90,6 +90,21 @@ Only testing against your database and your preferrably real life data will dete
 
 A rigorous exploration of this topic would be fun to do or see. Let me know if you've done it or have a link and I'll update this page!
 
+### Bounding box of a geohash
+
+`GeoHash.decodeHash` returns the centre of the cell. To get opposite corners, use `LatLong.add` with latitude and longitude offsets in degrees.
+
+```java
+String hash = "dre7";
+LatLong centre = GeoHash.decodeHash(hash);
+double halfHeight = GeoHash.heightDegrees(hash.length()) / 2;
+double halfWidth = GeoHash.widthDegrees(hash.length()) / 2;
+LatLong topLeft = centre.add(halfHeight, -halfWidth);
+LatLong bottomRight = centre.add(-halfHeight, halfWidth);
+```
+
+For `dre7`, the top left is `(42.890625, -74.1796875)` and the bottom right is `(42.71484375, -73.828125)` in (latitude, longitude) order.
+
 ### Hash height and width formulas
 This is the relationship between a hash of length n and its height and width in degrees:
 
